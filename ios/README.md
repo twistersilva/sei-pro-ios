@@ -4,7 +4,7 @@ Versão de desenvolvimento derivada do [SEI Pro Lab 3.9.8](https://github.com/SE
 
 ## Compilar
 
-Use Node 22 ou superior na raiz de uma cópia limpa. Execute `node --test ios/tests/*.test.mjs` e `node ios/prepare.mjs`. A pasta `ios/build/extension` deve estar ausente antes da geração. Para repetir, renomeie a saída anterior. Em um Mac com Xcode 27.1, execute `bash ios/build.sh`. O fluxo manual `safari-ios` do Codemagic executa as mesmas etapas e guarda o projeto Xcode, o manifesto, os registros e os aplicativos de depuração sem assinatura. O identificador com.twistersilva.seiproios é provisório. O pacote para dispositivo exige assinatura antes da instalação.
+Use Node 22 ou superior na raiz de uma cópia limpa. Execute `node --test ios/tests/*.test.mjs` e `node ios/prepare.mjs`. A pasta `ios/build/extension` deve estar ausente antes da geração. Para repetir, renomeie a saída anterior. Em um Mac com Xcode 27.1, execute `bash ios/build.sh`. O fluxo manual `safari-ios` do Codemagic executa as mesmas etapas e guarda o projeto Xcode, o manifesto, os registros e os aplicativos de depuração sem assinatura. O identificador com.twistersilva.SEI-Pro-iOS é provisório. O pacote para dispositivo exige assinatura antes da instalação.
 
 ## Importar no iPhone
 

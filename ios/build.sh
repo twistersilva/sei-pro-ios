@@ -6,9 +6,11 @@ out="$work/project"
 mkdir "$out"
 xcodebuild -version
 xcrun --sdk iphoneos --show-sdk-version
+# O Xcode 27 normaliza o nome "SEI Pro iOS" em SEI-Pro-iOS no app pai.
+# O identificador solicitado para a extensão deve repetir o mesmo prefixo.
 xcrun safari-web-extension-packager "$work/extension" \
   --project-location "$out" --app-name "SEI Pro iOS" \
-  --bundle-identifier com.twistersilva.seiproios --ios-only --swift \
+  --bundle-identifier com.twistersilva.SEI-Pro-iOS --ios-only --swift \
   --no-open --no-prompt --copy-resources 2>&1 | tee "$work/packager.log"
 proj=$(find "$out" -name '*.xcodeproj' -type d -print -quit)
 test -s "$proj/project.pbxproj"
@@ -29,7 +31,13 @@ compile() {
   test -n "$app"
   ext=$(find "$app/PlugIns" -name '*.appex' -type d -print -quit)
   test -n "$ext"
-  test "$(plutil -extract NSExtension.NSExtensionPointIdentifier raw "$ext/Info.plist")" = "com.apple.Safari.web-extension"
+  local appid extid point
+  appid=$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")
+  extid=$(plutil -extract CFBundleIdentifier raw "$ext/Info.plist")
+  point=$(plutil -extract NSExtension.NSExtensionPointIdentifier raw "$ext/Info.plist")
+  echo "App $appid, extensão $extid, serviço $point"
+  [[ "$extid" = "$appid".* ]]
+  test "$point" = "com.apple.Safari.web-extension"
   file "$app/$(plutil -extract CFBundleExecutable raw "$app/Info.plist")"
   file "$ext/$(plutil -extract CFBundleExecutable raw "$ext/Info.plist")"
   node ios/prepare.mjs --verify "$ext"
