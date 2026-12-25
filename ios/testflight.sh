@@ -15,11 +15,30 @@ icon=$(find "$work/project" -path '*/AppIcon.appiconset/universal-icon-1024@1x.p
 test -s "$icon"
 xcrun swift ios/StoreIcon.swift "$icon"
 
+# O serializador do utilitário de assinatura pode descartar dstSubfolder do Xcode 27.
+# Guarde o projeto para preservar o destino PlugIns definido pelo empacotador.
+cp "$proj/project.pbxproj" "$work/packager.pbxproj"
 xcode-project use-profiles --project "$proj" --archive-method app-store \
   --export-options-plist "$options" \
   --custom-export-options='{"testFlightInternalTestingOnly":true,"manageAppVersionAndBuildNumber":false}'
-python3 - "$options" "$bundle" <<'PY'
-import plistlib, sys
+python3 - "$options" "$bundle" "$work/packager.pbxproj" "$proj/project.pbxproj" <<'PY'
+import pathlib, plistlib, re, sys
+
+# Restaure só a fase de cópia da extensão. Os perfis da CLI ficam nos targets.
+source, target = map(pathlib.Path, sys.argv[3:5])
+original = source.read_text()
+signed = target.read_text()
+phase = re.compile(r'/\* Begin PBXCopyFilesBuildPhase section \*/.*?/\* End PBXCopyFilesBuildPhase section \*/', re.S)
+before, = phase.findall(original)
+after, = phase.findall(signed)
+if 'dstSubfolder = PlugIns;' not in before or 'Extension.appex' not in before:
+    sys.exit('O empacotador mudou a fase de incorporação da extensão.')
+for ref in re.findall(r'\b[A-F0-9]{24}\b', before):
+    if ref not in after or signed.count(ref) < 2:
+        sys.exit('Referências do projeto divergiram na aplicação dos perfis.')
+print('Destino PlugIns após aplicação dos perfis:', 'dstSubfolder = PlugIns;' in after)
+target.write_text(signed.replace(after, before))
+print('Fase de incorporação original preservada, com destino PlugIns.')
 with open(sys.argv[1], 'rb') as f:
     config = plistlib.load(f)
 profiles = config.get('provisioningProfiles', {})
