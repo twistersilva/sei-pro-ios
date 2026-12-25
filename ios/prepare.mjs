@@ -33,6 +33,12 @@ export function convert(root) {
   if (background.includes('importScripts(')) throw Error('Importação de segundo plano não convertida');
   writeFileSync(bg, background);
   manifest.background = {scripts:['js/aviso-atribuicao-bg.js','background.js'], persistent:false};
+  manifest.content_scripts.push({
+    matches:['sei.sistemas.ro.gov.br','sei.portovelho.ro.gov.br'].flatMap(host => [
+      'https://' + host + '/sei/*', 'https://' + host + '/sip/login.php*'
+    ]),
+    js:['ios/session.js'], all_frames:false, run_at:'document_start'
+  });
   const first = manifest.content_scripts[0];
   manifest.content_scripts.push({
     matches: first.matches.filter(s => !s.includes('/sip/') && !s.includes('sip-sei.')),
@@ -62,9 +68,10 @@ export function verify(root) {
     !files.some(x=>x.startsWith(f.split('*')[0]) && x.endsWith(f.split('*')[1])) : !present.has(f));
   if (missing.length) throw Error('Arquivos ausentes: ' + missing.join(', '));
   if (JSON.stringify(m.content_scripts.slice(0,40)) !== JSON.stringify(original.content_scripts) ||
-      m.content_scripts.length !== 41 || m.permissions.includes('sidePanel') || m.side_panel ||
+      m.content_scripts.length !== 42 || m.content_scripts[40].js?.[0] !== 'ios/session.js' ||
+      m.permissions.includes('sidePanel') || m.side_panel ||
       m.background.persistent !== false) throw Error('Manifesto inconsistente');
-  console.log(relative(process.cwd(),root), m.name, m.version, files.length, 'arquivos, 40 regras preservadas + comandos locais');
+  console.log(relative(process.cwd(),root), m.name, m.version, files.length, 'arquivos, 40 regras preservadas + sessão e comandos locais');
   return m;
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

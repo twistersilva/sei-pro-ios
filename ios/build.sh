@@ -1,6 +1,15 @@
 #!/bin/bash
 # Executar na raiz do repositório em um Mac com Xcode.
 set -euo pipefail
+mode=${1:-debug}
+case "$mode" in
+  debug) ;;
+  testflight)
+    [[ "${CM_BRANCH:-}" = ios/safari && -z "${CM_PULL_REQUEST_NUMBER:-}" ]]
+    [[ "${PROJECT_BUILD_NUMBER:-}" =~ ^[1-9][0-9]*$ ]]
+    ;;
+  *) echo 'Use debug ou testflight.' >&2; exit 2 ;;
+esac
 work="$PWD/ios/build"
 out="$work/project"
 mkdir "$out"
@@ -18,6 +27,9 @@ xcodebuild -list -project "$proj" -json > "$work/targets.json"
 cat "$work/targets.json"
 scheme=$(node -p "require('./ios/build/targets.json').project.schemes.find(s=>!s.toLowerCase().includes('extension')) || ''")
 test -n "$scheme"
+if [[ "$mode" = testflight ]]; then
+  exec bash ios/testflight.sh "$proj" "$scheme"
+fi
 ditto -c -k --keepParent "$out" "$work/SEI-Pro-iOS-Xcode.zip"
 
 compile() {

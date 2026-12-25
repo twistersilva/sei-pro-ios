@@ -1,51 +1,108 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SEI Pro iOS</title>
-  <link rel="stylesheet" href="ios.css">
-  <script src="popup.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#062c30">
+<title>SEI Pro · Maré</title>
+<link rel="stylesheet" href="mare.css">
+<script src="popup.js" defer></script>
+<script src="mare.js" defer></script>
 </head>
-<body class="popup">
-  <header><img src="../icons/lab/icon-48.png" width="34" height="34" alt=""><h1>SEI Pro iOS</h1></header>
-  <nav aria-label="Ferramentas do SEI Pro">
-    <button id="desktop" type="button" role="switch" aria-checked="false" aria-describedby="desktop-help" disabled>
-      <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg>
-      Modo computador
-      <span aria-hidden="true"></span>
-    </button>
-    <p id="desktop-help" role="status">Verificando a aba do SEI…</p>
-    <div id="width-options" hidden>
-      <label for="width">Largura da página</label>
-      <select id="width">
-        <option value="auto">Automática</option>
-        <option value="1024">1.024 px</option>
-        <option value="1280">1.280 px</option>
-        <option value="1440">1.440 px</option>
-        <option value="1680">1.680 px</option>
-        <option value="custom">Personalizada</option>
-      </select>
-      <form id="manual" hidden>
-        <label for="pixels">De 992 a 2.560 pixels</label>
-        <div>
-          <input id="pixels" type="number" min="992" max="2560" step="1" inputmode="numeric" required>
-          <button type="submit">Aplicar</button>
-        </div>
-      </form>
-    </div>
-    <a href="import.html" target="_blank" rel="noopener">
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
-      Importar funções
-    </a>
-    <a href="../html/options.html" target="_blank" rel="noopener">
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4m6 0h8M3 17h9m6 0h3"/><circle cx="10" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>
-      Configurações
-    </a>
-    <a href="../html/ferramentas-pdf.html" target="_blank" rel="noopener">
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4"/></svg>
-      Ferramentas de PDF
-    </a>
-  </nav>
+<body>
+<main class="mare" aria-label="SEI Pro">
+<header>
+ <h1><svg class="brand" viewBox="0 0 44 44" aria-hidden="true"><defs><linearGradient id="b" x2=".8" y2="1"><stop stop-color="#d9faf6"/><stop offset=".5" stop-color="#47ede0"/><stop offset="1" stop-color="#0fa3a8"/></linearGradient></defs><g fill="url(#b)"><path d="M3 20C6 6 14 3 25 6c6 2 10 2 16-1-4 11-11 12-19 10-7-2-12-2-19 5Z"/><path d="M2 30c4-12 12-14 21-11 6 2 12 2 18-3-3 10-10 15-20 12-7-2-12-3-19 2Z"/><path d="M3 38c5-7 11-9 19-6 6 2 10 1 16-2-4 8-12 12-20 9-7-2-9-3-15-1Z"/></g></svg>SEI<span>Pro</span></h1>
+ <div class="meta"><span id="connection" class="status">Safari</span>
+ <button id="motion" type="button" aria-label="Pausar animações" aria-pressed="true" title="Pausar animações">
+ <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button></div>
+</header>
+<div class="scene" aria-hidden="true">
+ <div class="aura"></div>
+ <canvas width="860" height="490"></canvas>
+ <div class="stage">
+ <svg viewBox="0 0 300 230" class="device">
+ <defs>
+  <linearGradient id="border" x1=".2" y1="0" x2=".9" y2="1"><stop stop-color="#eaffff"/><stop offset=".16" stop-color="#63f8f1"/><stop offset=".33" stop-color="#12b2bc"/><stop offset=".63" stop-color="#01636c"/><stop offset=".87" stop-color="#72fef6"/><stop offset="1" stop-color="#007379"/></linearGradient>
+  <linearGradient id="body" x1=".4" x2=".65" y2="1"><stop stop-color="#88fff9" stop-opacity=".71"/><stop offset=".11" stop-color="#038994" stop-opacity=".95"/><stop offset=".85" stop-color="#064d56"/><stop offset="1" stop-color="#49e2df"/></linearGradient>
+  <linearGradient id="screen" x1="0" x2=".88" y2="1"><stop stop-color="#11606b"/><stop offset=".6" stop-color="#022e38"/><stop offset="1" stop-color="#0c7e82"/></linearGradient>
+  <linearGradient id="silver" x1="0" y1="0" x2=".87" y2="1"><stop stop-color="#d9faf6"/><stop offset=".23" stop-color="#85f7f0"/><stop offset=".55" stop-color="#147f8a"/><stop offset=".8" stop-color="#003640"/><stop offset="1" stop-color="#40dccf"/></linearGradient>
+  <linearGradient id="paper" x2=".4" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#a2f5ed"/></linearGradient>
+  <linearGradient id="file" x1=".8" x2=".55" y2="1"><stop stop-color="#b6fffc" stop-opacity=".84"/><stop offset=".36" stop-color="#44fff0" stop-opacity=".84"/><stop offset="1" stop-color="#00a9ab" stop-opacity=".98"/></linearGradient>
+  <linearGradient id="glint" x2=".75" y2=".25"><stop stop-color="white" stop-opacity=".35"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+  <radialGradient id="jewel" cx=".3" cy=".14" r=".93"><stop stop-color="#7bfff3"/><stop offset=".5" stop-color="#24dacc"/><stop offset=".96" stop-color="#038284"/><stop offset="1" stop-color="#4af5e4"/></radialGradient>
+  <radialGradient id="light"><stop stop-color="#2ed4c7" stop-opacity=".65"/><stop offset="1" stop-color="#2ed4c7" stop-opacity="0"/></radialGradient>
+ </defs>
+ <ellipse cx="151" cy="198" rx="101" ry="24" fill="url(#light)"/>
+ <g stroke="#72f9ef" fill="none"><ellipse cx="151" cy="198" rx="91" ry="14" opacity=".3"/><ellipse cx="151" cy="198" rx="75" ry="10.8" opacity=".7"/><ellipse cx="151" cy="198" rx="115" ry="20" opacity=".11"/></g>
+ <g class="float">
+ <g class="monitor">
+  <path d="M117 181l44-9 22 10q5 3-1 5l-45 7q-2 0-6-2l-17-7q-3-3 3-4" fill="url(#silver)" stroke="#46c4c4"/>
+  <path d="M137 137l31 6 2 27q1 8 13 12l-44 7q-7-1-16-6 20-3 14-46" fill="url(#body)" stroke="url(#border)"/>
+  <path d="M51 55Q51 44 64 42L231 18Q246 16 248 30L248 138Q248 151 236 154L66 170Q53 170 51 158Z" fill="url(#border)" stroke="#61e2e3"/>
+  <g transform="matrix(.985 -.12 0 1 51 45)">
+   <rect x="-4" width="198" height="127" rx="13" fill="url(#body)" stroke="url(#border)" stroke-width="2.1"/>
+   <rect x="2" y="6" width="185" height="107" rx="8.5" fill="url(#screen)" stroke="#0a4957"/>
+   <path d="M3 25h184M49 25v87" stroke="#73e4de" opacity=".31"/>
+   <g fill="#8ceee6"><circle cx="13" cy="16" r="2.1"/><circle cx="20" cy="16" r="2.1" opacity=".7"/><circle cx="27" cy="16" r="2.1" opacity=".46"/></g>
+   <rect x="67" y="13" width="62" height="5" rx="2.5" fill="#a0fffa" opacity=".27"/>
+   <rect x="7" y="32" width="36" height="11" rx="3" fill="#0fa3a8"/>
+   <g stroke-linecap="round" stroke="#82ece4" stroke-width="3"><path d="M13 37h1m6 0h15"/><path opacity=".58" d="M13 50h1m6 0h10m-17 12h1m6 0h16m-23 12h1m6 0h13m-20 12h1m6 0h10"/></g>
+   <g opacity=".6" fill="#5cd7d4"><rect x="59" y="35" width="53" height="5" rx="2.5"/><rect x="59" y="47" width="97" height="3" rx="1.5"/><rect x="59" y="56" width="70" height="3" rx="1.5"/></g>
+   <path d="M2 18Q2 6 12 6h102L45 113H12Q2 113 2 103Z" fill="url(#glint)" opacity=".53"/>
+   <rect x="87" y="118" width="13" height="2.7" rx="1.3" fill="#a2fffa"/>
+  </g>
+ </g>
+ <g class="phone" transform-origin="146 100">
+  <g transform="rotate(-8 144 100)">
+   <rect x="98" y="11" width="96" height="173" rx="21" fill="url(#body)" stroke="url(#border)" stroke-width="2"/>
+   <rect x="103" y="16" width="84" height="162" rx="17" fill="url(#screen)" stroke="url(#border)"/>
+   <rect x="129" y="21" width="31" height="7" rx="4" fill="#011d20"/>
+   <g fill="#82ece4"><rect x="113" y="44" width="39" height="5" rx="2.5"/><rect x="113" y="57" width="62" height="14" rx="4" opacity=".3"/><path stroke="#82ece4" opacity=".7" stroke-width="3" stroke-linecap="round" d="M117 85h50m-50 9h31m-31 9h42m-42 9h46m-46 10h23m-23 10h40"/></g>
+   <rect x="133" y="169" width="23" height="3" rx="1.5" fill="#96eee7"/>
+  </g>
+ </g>
+ <g class="folder">
+  <g transform="translate(130 68) rotate(7 54 48)">
+   <path d="M0 26Q0 18 8 18H39L50 26H108Q117 26 117 35V94Q117 104 108 104H10Q0 104 0 94Z" fill="#057479" stroke="#92f6ef" stroke-width="1.4"/>
+   <g class="slip">
+    <g transform="rotate(-11 66 46)">
+     <path d="M21 12Q21 5 28 5H83L101 23V80H21Z" fill="url(#paper)" stroke="white"/>
+     <path d="M83 5V19Q83 23 87 23H101" fill="#48c1c6"/>
+     <path d="M34 23H63M34 32H84M34 41H77" stroke="#15969e" stroke-width="3.7" stroke-linecap="round"/>
+    </g>
+   </g>
+   <path d="M1 34Q2 28 10 28H41Q46 28 50 32L58 39H114Q122 39 120 49L116 95Q115 104 107 104H11Q2 104 2 95Z" fill="url(#file)" stroke="url(#border)" stroke-width="2"/>
+   <path d="M3 37Q3 30 10 30H40Q46 30 50 34L57 41H112" fill="none" stroke="#e1ffff" stroke-width="1.2"/>
+   <path d="M16 86h22" stroke="#bafff7" stroke-width="4" stroke-linecap="round"/>
+   <g class="seal"><circle cx="109" cy="90" r="22" fill="url(#jewel)" stroke="#b0fff8" stroke-width="1.6"/><path d="m99 90 7 7 13-14" stroke="#003c42" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+  </g>
+ </g>
+ </g>
+ </svg>
+ </div>
+</div>
+<section class="controls">
+ <button id="desktop" type="button" role="switch" aria-checked="false" aria-describedby="desktop-help" disabled>Modo computador<span class="track" aria-hidden="true"><i></i></span></button>
+ <p id="desktop-help" role="status">Verificando a aba do SEI…</p>
+ <div id="width-options" hidden>
+  <label for="width"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M3 7v10m18-10v10M4 12h16m-4-4 4 4-4 4m-8-8-4 4 4 4"/></svg>Largura</label>
+  <div class="choice"><select aria-label="Largura da página" id="width"><option value="auto">Automática</option><option value="1024">1.024 px</option><option value="1280">1.280 px</option><option value="1440">1.440 px</option><option value="1680">1.680 px</option><option value="custom">Personalizada</option></select>
+  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>
+  <form id="manual" hidden><label for="pixels">De 992 a 2.560 pixels</label><div><input id="pixels" type="number" min="992" max="2560" step="1" inputmode="numeric" required><button type="submit">Aplicar</button></div></form>
+ </div>
+</section>
+<nav class="cards" aria-label="Ferramentas do SEI Pro">
+ <a data-action="import" href="import.html" target="_blank" rel="noopener">
+ <svg class="icon mainicon" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 16v4.5A3.5 3.5 0 0 0 7.5 24h13a3.5 3.5 0 0 0 3.5-3.5V16"/><path class="down" d="M14 3v14m-6-6 6 6 6-6"/></svg>Importar funções
+ <svg class="icon jump" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+ <a data-action="pdf" href="../html/ferramentas-pdf.html" target="_blank" rel="noopener">
+ <svg class="icon mainicon" viewBox="0 0 28 28" aria-hidden="true"><path d="M6 14V5a2 2 0 0 1 2-2h9l6 6v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2"/><path class="fold" d="M17 3v5q0 1 1 1h5"/><path stroke-width="1.65" d="M3 21v-6h2a1.7 1.7 0 0 1 0 3.4H3m6 2.6v-6h1a3 3 0 0 1 0 6Zm7 0v-6h3.4M16 18h2.2"/></svg>Ferramentas de PDF
+ <svg class="icon jump" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+ <a data-action="config" href="../html/options.html" target="_blank" rel="noopener">
+ <svg class="icon mainicon" viewBox="0 0 28 28" aria-hidden="true"><path d="m11.5 2.5 5-.1 1 3.2 2.2 1.3 3.2-.7 2.5 4.3-2.3 2.4v2.3l2.3 2.4-2.5 4.3-3.2-.8-2.2 1.3-1 3.1h-5l-1-3.1-2.2-1.3-3.2.8-2.5-4.3 2.3-2.4v-2.3l-2.3-2.4 2.5-4.3 3.2.7 2.2-1.3Z"/><circle cx="14" cy="14" r="4"/></svg>Configurações
+ <svg class="icon jump" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</nav>
+</main>
 </body>
 </html>

@@ -21,3 +21,35 @@ workflows:
       - ios/build/*.zip
       - ios/build/*.log
       - ios/build/extension/manifest.json
+  safari-testflight:
+    name: SEI Pro iOS • TestFlight interno
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    integrations:
+      app_store_connect: "Codemagic Defesa Civil"
+    environment:
+      xcode: '27.1'
+      node: 22
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.twistersilva.SEI-Pro-iOS
+      vars:
+        CM_CLONE_DEPTH: 1
+    scripts:
+      - name: Validar a branch e preparar a extensão
+        script: |
+          set -eu
+          test "$CM_BRANCH" = "ios/safari"
+          test -z "${CM_PULL_REQUEST_NUMBER:-}"
+          node --test ios/tests/*.test.mjs
+          node ios/prepare.mjs
+      - name: Assinar app e extensão, exportar e conferir o IPA
+        script: bash ios/build.sh testflight
+    artifacts:
+      - ios/build/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        # O upload alimenta o grupo interno. Nenhuma revisão externa.
+        submit_to_testflight: false
+        submit_to_app_store: false
