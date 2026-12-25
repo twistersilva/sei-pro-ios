@@ -27,15 +27,40 @@ if not all(profiles.get(key) for key in (sys.argv[2], sys.argv[2]+'.Extension'))
     sys.exit('O app e a extensão precisam de perfis App Store próprios.')
 if config.get('testFlightInternalTestingOnly') is not True:
     sys.exit('A exportação precisa ser exclusiva para testes internos.')
+# A CLI escolhe os perfis por "app-store". O Xcode recebe o método atual.
+config.update(method='app-store-connect', destination='export', distributionBundleIdentifier=sys.argv[2])
+with open(sys.argv[1], 'wb') as f:
+    plistlib.dump(config, f)
+print('Exportação app-store-connect para TestFlight interno.')
 PY
 
 xcodebuild -project "$proj" -scheme "$scheme" -configuration Release \
-  -destination 'generic/platform=iOS' -archivePath "$archive" \
+  -sdk iphoneos -destination 'generic/platform=iOS' -archivePath "$archive" \
   CURRENT_PROJECT_VERSION="$PROJECT_BUILD_NUMBER" MARKETING_VERSION=1.0 \
   COMPILER_INDEX_STORE_ENABLE=NO archive > "$work/archive.log" 2>&1 || {
     tail -80 "$work/archive.log"; exit 1;
   }
 echo 'Archive Release concluído.'
+# O Xcode só permite exportar archives com exatamente um app principal.
+python3 - "$archive" "$bundle" <<'PY'
+import pathlib, plistlib, sys
+root = pathlib.Path(sys.argv[1])
+with (root/'Info.plist').open('rb') as f:
+    info = plistlib.load(f).get('ApplicationProperties', {})
+products = root/'Products'
+apps = list((products/'Applications').glob('*.app'))
+print('Produtos do archive:', [p.name for p in products.iterdir()], [p.name for p in apps])
+print('Aplicativo do archive:', info.get('ApplicationPath'), info.get('CFBundleIdentifier'))
+if len(apps) != 1:
+    sys.exit('Esperava um único app na pasta Applications.')
+with (apps[0]/'Info.plist').open('rb') as f:
+    if plistlib.load(f).get('CFBundleIdentifier') != sys.argv[2]:
+        sys.exit('O archive contém um app diferente do SEI Pro iOS.')
+extensions = list((apps[0]/'PlugIns').glob('*.appex'))
+if len(extensions) != 1:
+    sys.exit('A extensão não foi incorporada na pasta PlugIns do app.')
+print('Extensão incorporada:', extensions[0].name)
+PY
 xcodebuild -exportArchive -archivePath "$archive" -exportOptionsPlist "$options" \
   -exportPath "$work/export"
 
