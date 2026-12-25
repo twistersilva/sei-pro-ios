@@ -5,10 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SEI Pro iOS</title>
   <link rel="stylesheet" href="ios.css">
+  <script src="popup.js" defer></script>
 </head>
 <body class="popup">
   <header><img src="../icons/lab/icon-48.png" width="34" height="34" alt=""><h1>SEI Pro iOS</h1></header>
   <nav aria-label="Ferramentas do SEI Pro">
+    <button id="desktop" type="button" role="switch" aria-checked="false" aria-describedby="desktop-help" disabled>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg>
+      Modo computador
+      <span aria-hidden="true"></span>
+    </button>
+    <p id="desktop-help" role="status">Verificando a aba do SEI…</p>
+    <div id="width-options" hidden>
+      <label for="width">Largura da página</label>
+      <select id="width">
+        <option value="auto">Automática</option>
+        <option value="1024">1.024 px</option>
+        <option value="1280">1.280 px</option>
+        <option value="1440">1.440 px</option>
+        <option value="1680">1.680 px</option>
+        <option value="custom">Personalizada</option>
+      </select>
+      <form id="manual" hidden>
+        <label for="pixels">De 992 a 2.560 pixels</label>
+        <div>
+          <input id="pixels" type="number" min="992" max="2560" step="1" inputmode="numeric" required>
+          <button type="submit">Aplicar</button>
+        </div>
+      </form>
+    </div>
     <a href="import.html" target="_blank" rel="noopener">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
       Importar funções

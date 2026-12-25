@@ -36,6 +36,19 @@ summary {padding:14px 0;font-weight:550;color:var(--accent)}
 section {padding:10px 0 22px}
 .popup {width:min(310px,100vw);min-width:260px;padding:16px}
 .popup h1 {margin:0;font-size:1.23rem}
+.popup #desktop {display:flex;align-items:center;gap:12px;width:100%;padding:12px 6px;background:transparent;color:var(--tinta);text-align:left;font-weight:550}
+.popup #desktop:enabled:is(:hover,:active) {background:var(--well)}
+#desktop svg {flex:none}
+#desktop span {display:flex;flex:none;margin-left:auto;align-items:center;width:42px;height:26px;padding:3px;background:#64748b;border-radius:20px}
+#desktop span::after {content:"";width:20px;height:20px;border-radius:50%;background:white}
+#desktop[aria-checked="true"] span {justify-content:flex-end;background:#00736a}
+#desktop-help {margin:0 6px 12px;font-size:.88rem;line-height:1.4}
+#width-options {margin:0 6px 16px}
+#width-options label {display:block;font-size:.9rem;font-weight:550;margin-bottom:5px}
+#width-options select,#pixels {width:100%;min-width:0;min-height:44px;background:var(--papel);color:var(--tinta);border:1px solid var(--accent);border-radius:9px;padding:6px 9px;font:inherit}
+#manual {margin-top:10px}
+#manual div {display:flex;gap:8px}
+#manual button {flex:none;white-space:nowrap;padding:8px 16px;min-height:44px}
 nav {margin-top:16px}
 nav a {color:var(--tinta);text-decoration:none;padding:14px 6px;font-weight:550}
 nav a::after {content:"";margin-left:auto;width:7px;height:7px;transform:rotate(45deg);border:solid var(--accent);border-width:2px 2px 0 0}

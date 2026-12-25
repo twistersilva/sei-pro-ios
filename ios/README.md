@@ -6,6 +6,14 @@ Versão de desenvolvimento derivada do [SEI Pro Lab 3.9.8](https://github.com/SE
 
 Use Node 22 ou superior na raiz de uma cópia limpa. Execute `node --test ios/tests/*.test.mjs` e `node ios/prepare.mjs`. A pasta `ios/build/extension` deve estar ausente antes da geração. Para repetir, renomeie a saída anterior. Em um Mac com Xcode 27.1, execute `bash ios/build.sh`. O fluxo manual `safari-ios` do Codemagic executa as mesmas etapas e guarda o projeto Xcode, o manifesto, os registros e os aplicativos de depuração sem assinatura. O identificador com.twistersilva.SEI-Pro-iOS é provisório. O pacote para dispositivo exige assinatura antes da instalação.
 
+## Usar a pesquisa e o modo computador
+
+No SEI, copie um número ou termo e toque em **Colar e ir** ao lado da lupa. Em telas estreitas, procure o ícone de prancheta com seta. O Safari pode pedir confirmação para colar. A extensão só lê o texto nesse toque e não guarda a pesquisa. O formulário original do SEI recebe a consulta. Se a leitura falhar, cole no campo e use a lupa. O atalho exige o formulário de pesquisa rápida reconhecido na página principal.
+
+No menu do SEI Pro iOS, ative **Modo computador**. A opção **Automática** começa em 1.024 px e experimenta larguras maiores, até 2.048 px, se detectar a barra compacta ou um quadro oculto pelo layout. A identificação depende da estrutura de cada instalação. Para ajustar, escolha uma largura da lista ou **Personalizada**, informe de 992 a 2.560 px e toque em **Aplicar**. Use dois dedos para ampliar. Desligar o modo restaura a configuração da página. A extensão armazena a escolha localmente por site e pasta do SEI.
+
+Veja [como surgiram o Colar e ir e o Modo computador](ORIGEM-COLAR-E-IR-E-MODO-COMPUTADOR.md) e o que conferir no aparelho.
+
 ## Importar no iPhone
 
 Quando o aplicativo estiver instalado, habilite a extensão nas configurações do Safari e permita o acesso ao site do SEI. No menu do SEI Pro, abra **Importar funções**, escolha [manifest.json de exemplo](examples/manifest.json) no app Arquivos e confira a prévia. Para testar um ZIP, compacte esse manifesto sozinho. Use um único manifesto na raiz ou em uma pasta, até 256 KiB, ZIP até 32 MiB.

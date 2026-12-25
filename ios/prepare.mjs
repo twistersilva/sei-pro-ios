@@ -37,7 +37,8 @@ export function convert(root) {
   manifest.content_scripts.push({
     matches: first.matches.filter(s => !s.includes('/sip/') && !s.includes('sip-sei.')),
     exclude_matches: [...new Set([...first.exclude_matches, '*://*/*login.php*','*://*/*controlador_externo.php*'])],
-    js:['ios/commands.js'], all_frames:true, run_at:'document_idle'
+    js:['ios/desktop.js','ios/paste.js','ios/commands.js'], css:['ios/paste.css'],
+    all_frames:true, run_at:'document_idle'
   });
   writeManifest(root, manifest);
   return verify(root);

@@ -1,0 +1,47 @@
+.sei-pro-ios-search {display:flex;align-items:center;gap:6px;min-width:0}
+.sei-pro-ios-search #frmProtocoloPesquisaRapida {min-width:0}
+#sei-pro-ios-paste {
+  box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;
+  gap:6px;flex:none;align-self:center;white-space:nowrap;cursor:pointer;touch-action:manipulation;
+  margin:0;padding:0 8px;border:0;border-radius:6px;min-height:28px;
+  font:600 13px/1.1 system-ui,sans-serif;color:#075279;background:#fff
+}
+#sei-pro-ios-paste svg {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#sei-pro-ios-paste:hover {background:#ebf6ff}
+#sei-pro-ios-paste:active,#sei-pro-ios-paste[aria-busy] {background:#d3effa}
+#sei-pro-ios-paste:focus-visible {outline:3px solid #102d44;outline-offset:2px}
+#sei-pro-ios-paste-status:not(:empty) {
+  --u:var(--sei-search-unit,1px);position:fixed;z-index:2147483646;left:50%;transform:translateX(-50%);
+  bottom:max(env(safe-area-inset-bottom),calc(16 * var(--u)));width:max-content;max-width:92vw;
+  color:#fff;background:#123450;border-radius:calc(8 * var(--u));padding:calc(10 * var(--u));
+  font:500 calc(15 * var(--u))/1.4 system-ui,sans-serif;pointer-events:none
+}
+#divInfraBarraSistema.sei-pro-ios-bar {height:auto!important}
+#divInfraBarraSistema .sei-pro-ios-row {
+  --u:var(--sei-search-unit,1px);display:flex!important;box-sizing:border-box;align-items:center;
+  height:auto!important;width:100%;gap:calc(6 * var(--u));padding:calc(6 * var(--u)) calc(10 * var(--u))!important
+}
+.sei-pro-ios-row #frmProtocoloPesquisaRapida {flex:1;margin:0}
+.sei-pro-ios-row #frmProtocoloPesquisaRapida .input-group {width:100%;display:flex;flex-wrap:nowrap}
+.sei-pro-ios-row #txtPesquisaRapida {
+  flex:1;min-width:0;height:calc(44 * var(--u))!important;font-size:calc(16 * var(--u))!important;
+  padding-left:calc(10 * var(--u));border-radius:calc(7 * var(--u)) 0 0 calc(7 * var(--u))
+}
+.sei-pro-ios-row #frmProtocoloPesquisaRapida .input-group-btn > * {
+  display:flex;align-items:center;justify-content:center;box-sizing:border-box;
+  width:calc(44 * var(--u));height:calc(44 * var(--u))!important;
+  padding:0;border-radius:0 calc(7 * var(--u)) calc(7 * var(--u)) 0
+}
+.sei-pro-ios-row #frmProtocoloPesquisaRapida .input-group-btn img {
+  box-sizing:border-box;padding:calc(12 * var(--u));margin:0;
+  width:calc(44 * var(--u))!important;height:calc(44 * var(--u))!important
+}
+.sei-pro-ios-row #sei-pro-ios-paste {
+  gap:calc(6 * var(--u));min-width:calc(44 * var(--u));height:calc(44 * var(--u));
+  padding:0 calc(12 * var(--u));border-radius:calc(7 * var(--u));font-size:calc(15 * var(--u))
+}
+.sei-pro-ios-row #sei-pro-ios-paste svg {width:calc(19 * var(--u));height:calc(19 * var(--u))}
+.sei-pro-ios-icon #sei-pro-ios-paste span {display:none}
+@media (max-width:1100px) {
+  .sei-pro-ios-search:not(.sei-pro-ios-row) #sei-pro-ios-paste span {display:none}
+}

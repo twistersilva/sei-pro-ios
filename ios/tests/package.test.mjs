@@ -14,6 +14,8 @@ test('gera a cópia iOS, mantém as 40 regras e bloqueia um pacote incompleto',t
   assert.equal(m.background.scripts.length,2);
   assert.deepEqual(m.permissions,['storage']);
   assert.equal(m.action.default_popup,'ios/popup.html');
+  assert.deepEqual(m.content_scripts.at(-1).js,['ios/desktop.js','ios/paste.js','ios/commands.js']);
+  assert.deepEqual(m.content_scripts.at(-1).css,['ios/paste.css']);
   assert.equal(m.content_scripts.at(-1).matches.some(p=>p.includes('sip/')),false);
   assert.doesNotMatch(readFileSync(join(root,'background.js'),'utf8'),/importScripts\(|windows\.create\(/);
   assert.throws(()=>convert(root),{code:'EEXIST'});
