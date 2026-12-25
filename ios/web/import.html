@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Importar funções · SEI Pro iOS</title>
+  <link rel="stylesheet" href="ios.css">
+  <script type="module" src="import.js"></script>
+</head>
+<body>
+  <main>
+    <header><img src="../icons/lab/icon-48.png" width="32" height="32" alt="">SEI Pro iOS</header>
+    <h1>Importar funções</h1>
+    <p>Escolha um arquivo para adicionar comandos à mesma extensão. Você confere as alterações antes de aplicar.</p>
+    <div class="picker">
+      <svg viewBox="0 0 64 60" aria-hidden="true">
+        <path fill="currentColor" d="M4 12q0-5 5-5h15l8 8h23q5 0 5 5v29q0 5-5 5H9q-5 0-5-5z"/>
+        <path fill="#fff" d="M16 12h29l5 5v26H16z"/><path stroke="#a1c5e3" stroke-width="3" d="M21 20h22m-22 6h15"/>
+        <path fill="#3591d0" d="M3 33q-1-4 4-4h50q5 0 4 4l-3 18q-1 4-5 4H11q-4 0-5-4z"/>
+        <path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" d="M32 36v12m-6-6h12"/>
+      </svg>
+      <input type="file" id="file" hidden accept=".json,.zip,application/json,application/zip" aria-label="Arquivo de funções">
+      <button id="choose" disabled>Escolher arquivo</button>
+      <small>Manifesto até 256 KiB · ZIP até 32 MiB</small>
+    </div>
+    <p id="message" role="status" aria-live="polite"></p>
+    <section id="preview" hidden aria-labelledby="title">
+      <h2 id="title" tabindex="-1">Conferir alterações</h2>
+      <p id="filename"></p>
+      <ul id="report"></ul>
+      <details id="permissions"><summary>Permissões solicitadas no arquivo</summary><p id="requested"></p></details>
+      <p>As funções compatíveis ficarão disponíveis nos sites do SEI autorizados no Safari. A importação não concede permissões, não executa scripts externos e não altera processos.</p>
+      <div class="actions"><button id="apply">Aplicar alterações</button><button id="cancel" class="secondary">Cancelar</button></div>
+    </section>
+    <section id="installed" hidden aria-labelledby="current">
+      <h2 id="current">Comandos instalados</h2>
+      <ul id="list"></ul>
+      <button id="undo" hidden class="secondary">Desfazer última importação</button>
+    </section>
+    <details>
+      <summary>Quais arquivos funcionam?</summary>
+      <p>O manifesto pode incluir modelos de texto e ações para copiar o número de um processo ou inserir uma referência. Para evitar exposição de dados, use apenas modelos sem informações pessoais ou sigilosas.</p>
+      <p>Um manifesto comum pode depender de programas de computador. Esses itens aparecem como pendentes. Para restaurar preferências, use Configurações.</p>
+    </details>
+  </main>
+</body>
+</html>

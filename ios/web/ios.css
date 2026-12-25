@@ -1,0 +1,43 @@
+@import url("../css/seipro-ui.css");
+* {box-sizing:border-box}
+:root {color-scheme:light dark; --accent:#12599a; --success:#00736a; --warn:#875113; --well:#e8f2fb}
+@media (prefers-color-scheme:dark) {
+  :root {--accent:#8fcaff; --success:#67dfc7; --warn:#ffc784; --well:#132e48}
+}
+body {margin:0;background:var(--papel);color:var(--tinta);font:16px/1.48 system-ui,sans-serif;overflow-wrap:anywhere}
+main {width:min(100%,600px);margin:auto;padding:max(env(safe-area-inset-top),24px) max(env(safe-area-inset-right),20px) calc(36px + env(safe-area-inset-bottom)) max(env(safe-area-inset-left),20px)}
+header, nav a {display:flex;gap:12px;align-items:center}
+header {font-weight:650;color:var(--accent)}
+header img {border-radius:8px}
+h1,h2 {line-height:1.14;letter-spacing:-.025em}
+h1 {font-size:clamp(1.65rem,7.8vw,2.1rem);margin:32px 0 10px}
+h2 {font-size:1.3rem}
+p {margin:0 0 16px;color:var(--tinta-2)}
+.picker {background:var(--well);display:grid;justify-items:center;gap:12px;padding:24px 12px;border-radius:18px;margin:24px 0}
+.picker svg {width:60px;color:#12599a}
+button, summary, a {touch-action:manipulation;cursor:pointer;min-height:46px}
+button {border:0;border-radius:12px;background:#12599a;color:white;padding:12px 18px;font:inherit;font-weight:620}
+button:hover, button:active {background:#0b4477}
+button:disabled {opacity:.6;cursor:default}
+.secondary {color:var(--accent);background:transparent;border:1px solid var(--linha)}
+.secondary:hover,.secondary:active,nav a:hover,nav a:active {background:var(--well)}
+:focus-visible {outline:3px solid var(--accent);outline-offset:3px}
+#message {color:var(--success);font-weight:600}
+#message.error, .pending {color:var(--warn)}
+.accepted, .adapted {color:var(--success)}
+ul {padding:0;list-style:none}
+li,details,section,nav a {border-top:1px solid var(--linha)}
+li {padding:14px 0}
+li b,li small,li span {display:block}
+small,li span {font-size:.91rem}
+li small {white-space:pre-wrap;max-height:12em;overflow:auto}
+summary {padding:14px 0;font-weight:550;color:var(--accent)}
+.actions {display:flex;gap:10px;flex-wrap:wrap}
+section {padding:10px 0 22px}
+.popup {width:min(310px,100vw);min-width:260px;padding:16px}
+.popup h1 {margin:0;font-size:1.23rem}
+nav {margin-top:16px}
+nav a {color:var(--tinta);text-decoration:none;padding:14px 6px;font-weight:550}
+nav a::after {content:"";margin-left:auto;width:7px;height:7px;transform:rotate(45deg);border:solid var(--accent);border-width:2px 2px 0 0}
+nav svg {width:22px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+h2 {scroll-margin-top:24px}

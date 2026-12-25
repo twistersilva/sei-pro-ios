@@ -1,0 +1,23 @@
+workflows:
+  safari-ios:
+    name: SEI Pro iOS • Safari sem assinatura
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      xcode: '27.1'
+      node: 22
+      vars:
+        CM_CLONE_DEPTH: 1
+    scripts:
+      - name: Validar e preparar o SEI Pro
+        script: |
+          set -eu
+          node --version
+          node --test ios/tests/*.test.mjs
+          node ios/prepare.mjs
+      - name: Empacotar e compilar o aplicativo e a extensão
+        script: bash ios/build.sh
+    artifacts:
+      - ios/build/*.zip
+      - ios/build/*.log
+      - ios/build/extension/manifest.json

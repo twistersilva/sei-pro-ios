@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Exemplo de comandos para o SEI Pro no iPhone",
+  "version": "1.0",
+  "permissions": ["storage"],
+  "background": { "service_worker": "desktop.js" },
+  "sei_pro_ios": {
+    "commands": [
+      { "id": "saudacao", "label": "Inserir saudação", "type": "insertText", "text": "Prezados,\n\n" },
+      { "id": "numero", "label": "Copiar número do processo", "type": "copyProcess" },
+      { "id": "referencia", "label": "Inserir referência", "type": "insertReference", "requires": ["numero", "numero"] },
+      { "id": "encaminhar", "label": "Inserir encaminhamento", "type": "insertText", "text": "Encaminho para análise.", "requires": ["modelo-da-unidade"] }
+    ]
+  }
+}
