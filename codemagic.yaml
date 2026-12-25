@@ -20,16 +20,9 @@ workflows:
         script: |
           #!/bin/bash
           set -euo pipefail
-          status=0
           sdk="$(xcrun --sdk iphoneos --show-sdk-path)"
           printf 'SDK do iPhone em %s\n' "$sdk"
           xcrun --sdk iphoneos --show-sdk-version
-          if tool="$(xcrun --find safari-web-extension-packager)" && test -x "$tool" && xcrun safari-web-extension-packager --help; then
-            printf 'Empacotador verificado em %s\n' "$tool"
-          else
-            echo 'Não foi possível validar o empacotador do Safari.' >&2
-            status=1
-          fi
           test -d "$sdk/System/Library/Frameworks/UIKit.framework"
           work="$(mktemp -d "${TMPDIR:-/tmp}/verificar-ios.XXXXXX")"
           printf '%s\n' 'import UIKit' 'import SafariServices' 'public func validar(_ view: UIView) -> Bool { view.isHidden }' > "$work/Teste.swift"
@@ -38,4 +31,23 @@ workflows:
           test -s "$work/Teste.o"
           file "$work/Teste.o"
           echo 'Amostra compilada para dispositivo iOS sem assinatura.'
-          exit "$status"
+          tool="$(xcrun --find safari-web-extension-packager)"
+          test -x "$tool"
+          printf 'Empacotador encontrado em %s\n' "$tool"
+          help_rc=0
+          xcrun safari-web-extension-packager --help > "$work/help.txt" 2>&1 || help_rc=$?
+          printf 'Código de saída da ajuda: %s\n' "$help_rc"
+          grep -F -- '--ios-only' "$work/help.txt"
+          mkdir "$work/extension" "$work/output"
+          printf '%s\n' '{"manifest_version":3,"name":"SafariProbe","version":"1.0.0","description":"Temporary offline packaging check","action":{"default_popup":"popup.html"}}' > "$work/extension/manifest.json"
+          printf '%s\n' '<!doctype html><title>SafariProbe</title><p>OK</p>' > "$work/extension/popup.html"
+          xcrun safari-web-extension-packager "$work/extension" \
+            --project-location "$work/output" --app-name SafariProbe \
+            --bundle-identifier com.example.SafariProbe --ios-only --swift \
+            --no-open --no-prompt --copy-resources
+          project="$(find "$work/output" -type d -name '*.xcodeproj' -print | sed -n '1p')"
+          test -n "$project"
+          test -s "$project/project.pbxproj"
+          find "$work/output" -name manifest.json -type f -print | grep -F '/manifest.json'
+          xcodebuild -list -project "$project"
+          echo 'Projeto temporário gerado e reconhecido pelo Xcode.'
