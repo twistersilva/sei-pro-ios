@@ -1,0 +1,41 @@
+workflows:
+  verificar-apple:
+    name: Diagnóstico do SDK do iPhone e do empacotador do Safari
+    instance_type: mac_mini_m2
+    max_build_duration: 15
+    environment:
+      xcode: '27.1'
+    scripts:
+      - name: Conferir macOS e a instalação do Xcode
+        script: |
+          #!/bin/bash
+          set -euo pipefail
+          test "$(uname -s)" = Darwin
+          command -v xcrun
+          xcode-select --print-path
+          xcodebuild -checkFirstLaunchStatus
+          xcodebuild -version
+          xcrun --find swiftc
+      - name: Conferir o SDK e o empacotador sem assinar nem publicar
+        script: |
+          #!/bin/bash
+          set -euo pipefail
+          status=0
+          sdk="$(xcrun --sdk iphoneos --show-sdk-path)"
+          printf 'SDK do iPhone em %s\n' "$sdk"
+          xcrun --sdk iphoneos --show-sdk-version
+          if tool="$(xcrun --find safari-web-extension-packager)" && test -x "$tool" && xcrun safari-web-extension-packager --help; then
+            printf 'Empacotador verificado em %s\n' "$tool"
+          else
+            echo 'Não foi possível validar o empacotador do Safari.' >&2
+            status=1
+          fi
+          test -d "$sdk/System/Library/Frameworks/UIKit.framework"
+          work="$(mktemp -d "${TMPDIR:-/tmp}/verificar-ios.XXXXXX")"
+          printf '%s\n' 'import UIKit' 'import SafariServices' 'public func validar(_ view: UIView) -> Bool { view.isHidden }' > "$work/Teste.swift"
+          xcrun --sdk iphoneos swiftc -target arm64-apple-ios17.0 -sdk "$sdk" \
+            -parse-as-library -emit-object "$work/Teste.swift" -o "$work/Teste.o"
+          test -s "$work/Teste.o"
+          file "$work/Teste.o"
+          echo 'Amostra compilada para dispositivo iOS sem assinatura.'
+          exit "$status"
